@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SYSTEM DJ</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+  <header>
+    <h1>SYSTEM DJ</h1>
+    <p class="tagline">LIVE SIGNAL • DJ NOTES • PLAYLIST DROPS</p>
+  </header>
+
+  <!-- DJ NOTES (INSTAGRAM NOTES STYLE) -->
+  <section class="notes">
+    <p id="noteText">🔊 SYSTEM NOTE: Midnight broadcast live</p>
+  </section>
+
+  <!-- FREE PLAYLIST -->
+  <section class="playlist">
+    <h2>FREE SIGNAL</h2>
+    <iframe 
+      src="https://w.soundcloud.com/player/?url=PASTE_FREE_PLAYLIST_LINK"
+      width="100%" 
+      height="166" 
+      frameborder="no">
+    </iframe>
+  </section>
+
+  <!-- VIP PLAYLIST -->
+  <section class="playlist vip" id="vipSection">
+    <h2>VIP SIGNAL 🔒</h2>
+    <p>Access locked. Upgrade required.</p>
+    <a class="btn" href="PASTE_STRIPE_PAYMENT_LINK" target="_blank">
+      UNLOCK VIP
+    </a>
+  </section>
+
+  <footer>
+    <p>© SYSTEM DJ • ENCRYPTED AUDIO NETWORK</p>
+  </footer>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #00ffcc;
+  font-family: 'Orbitron', monospace;
+}
+
+.container {
+  max-width: 640px;
+  margin: auto;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+h1 {
+  font-size: 2.2em;
+  margin: 0;
+}
+
+.tagline {
+  font-size: 0.8em;
+  opacity: 0.8;
+}
+
+.notes {
+  border: 1px solid #00ffcc;
+  padding: 12px;
+  margin-bottom: 25px;
+  font-size: 0.95em;
+}
+
+.playlist {
+  margin-bottom: 30px;
+}
+
+.vip {
+  border: 1px dashed #00ffcc;
+  padding: 15px;
+  text-align: center;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 15px;
+  background: #00ffcc;
+  color: #000;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  font-size: 0.7em;
+  opacity: 0.6;
+}// VIP unlock via URL
+if (window.location.search.includes("vip=true")) {
+  localStorage.setItem("vip", "true");
+}
+
+// Show VIP content if unlocked
+if (localStorage.getItem("vip") === "true") {
+  document.getElementById("vipSection").innerHTML = `
+    <h2>VIP SIGNAL 🔓</h2>
+    <iframe 
+      src="https://w.soundcloud.com/player/?url=PASTE_VIP_PLAYLIST_LINK"
+      width="100%" 
+      height="166" 
+      frameborder="no">
+    </iframe>
+  `;
+}SYSTEM DJ — LAUNCH GUIDE
+
+1) Upload all files to a GitHub repository
+2) Go to Settings → Pages → Enable GitHub Pages
+3) Your site goes live instantly
+
+HOW TO UPDATE PLAYLISTS
+- Replace SoundCloud/Audius embed links in index.html
+- Commit changes → site updates automatically
+
+VIP SETUP
+- Create Stripe Payment Link
+- Set success redirect to:
+  yoursite.github.io/?vip=true
+
+DJ NOTES
+- Edit the text inside:
+  <p id="noteText">...</p>
